@@ -13,44 +13,43 @@
 #include "devils/devilLib/chassis/swerveChassis.hpp"
 
 namespace devils
-{
+{ 
     struct PJRobot : Robot
     {
         // Swerve Modules
-        // Brain is front on bare chassis
-        SmartMotorGroup frontLeftMotorA = SmartMotorGroup("FrontLeftMotorA", {2});
+        SmartMotorGroup frontLeftMotorA = SmartMotorGroup("FrontLeftMotorA", {4});
         SmartMotorGroup frontLeftMotorB = SmartMotorGroup("FrontLeftMotorB", {3});
-        SmartMotorGroup frontRightMotorA = SmartMotorGroup("FrontRightMotorA", {18});
+        SmartMotorGroup frontRightMotorA = SmartMotorGroup("FrontRightMotorA", {16});
         SmartMotorGroup frontRightMotorB = SmartMotorGroup("FrontRightMotorB", {17});
-        SmartMotorGroup backLeftMotorA = SmartMotorGroup("BackLeftMotorA", {4});
+        SmartMotorGroup backLeftMotorA = SmartMotorGroup("BackLeftMotorA", {2});
         SmartMotorGroup backLeftMotorB = SmartMotorGroup("BackLeftMotorB", {1});
-        SmartMotorGroup backRightMotorA = SmartMotorGroup("BackRightMotorA", {19});
-        SmartMotorGroup backRightMotorB = SmartMotorGroup("BackRightMotorB", {16});
+        SmartMotorGroup backRightMotorA = SmartMotorGroup("BackRightMotorA", {18});
+        SmartMotorGroup backRightMotorB = SmartMotorGroup("BackRightMotorB", {19});
 
         ADIAnalogInput frontLeftEncoder = ADIAnalogInput("FrontLeftEncoder", 'A', false);
-        ADIAnalogInput frontRightEncoder = ADIAnalogInput("FrontRightEncoder", 'H', false);
+        ADIAnalogInput frontRightEncoder = ADIAnalogInput("FrontRightEncoder", 'B', false);
         ADIAnalogInput backLeftEncoder = ADIAnalogInput("BackLeftEncoder", 'C', false);
         ADIAnalogInput backRightEncoder = ADIAnalogInput("BackRightEncoder", 'D', false);
         
-        SwerveConstants swerveConstants = SwerveConstants(1, 9.0, 10.5);
-        SwerveModule frontLeftModule = SwerveModule(frontLeftMotorA, frontLeftMotorB, frontLeftEncoder, swerveConstants, 0, 1.45);
-        SwerveModule frontRightModule = SwerveModule(frontRightMotorA, frontRightMotorB, frontRightEncoder, swerveConstants, 1, 1.575);
-        SwerveModule backLeftModule = SwerveModule(backLeftMotorA, backLeftMotorB, backLeftEncoder, swerveConstants, 2, -2.35);
-        SwerveModule backRightModule = SwerveModule(backRightMotorA, backRightMotorB, backRightEncoder, swerveConstants, 3, 2.75);
+        SwerveConstants swerveConstants = SwerveConstants(0, 9.0, 10.5);
+        SwerveModule frontLeftModule = SwerveModule(frontLeftMotorA, frontLeftMotorB, frontLeftEncoder, swerveConstants, 0, -1);
+        SwerveModule frontRightModule = SwerveModule(frontRightMotorA, frontRightMotorB, frontRightEncoder, swerveConstants, 1, 0.0);
+        SwerveModule backLeftModule = SwerveModule(backLeftMotorA, backLeftMotorB, backLeftEncoder, swerveConstants, 2, 0.75);
+        SwerveModule backRightModule = SwerveModule(backRightMotorA, backRightMotorB, backRightEncoder, swerveConstants, 3, 0.15);
         SwerveChassis swerve = SwerveChassis(
-            frontLeftModule, frontRightModule, backLeftModule, backRightModule, swerveConstants
+            frontLeftModule, frontRightModule, backLeftModule, backRightModule, swerveConstants, false
         );
 
         // Pneumatics
-        ADIPneumaticGroup togglesPnematics = ADIPneumaticGroup("TogglePneumatics", {'E'}, true);
+        ADIPneumaticGroup togglesPnematics = ADIPneumaticGroup("TogglePneumatics", {'H'}, true);
         // Motors
-        SmartMotorGroup liftMotorsLeft = SmartMotorGroup("LiftMotorsLeft", {6, 7});
-        SmartMotorGroup liftMotorsRight = SmartMotorGroup("LiftMotorsRight", {-8, -9});
-        SmartMotorGroup topIntakeMotors = SmartMotorGroup("TopIntakeMotors", {15});
+        SmartMotorGroup liftMotorsLeft = SmartMotorGroup("LiftMotorsLeft", {6, 8});
+        SmartMotorGroup liftMotorsRight = SmartMotorGroup("LiftMotorsRight", {-7, -12});
+        SmartMotorGroup topIntakeMotors = SmartMotorGroup("TopIntakeMotors", {20});
         SmartMotorGroup bottomIntakeMotors = SmartMotorGroup("BottomIntakeMotors", {-13});
         SmartMotorGroup throughtakeIntakeMotors = SmartMotorGroup("ThroughtakeIntakeMotors", {11});
-        SmartMotorGroup grabberMotors = SmartMotorGroup("GrabberMotors", {10}); 
-        SmartMotorGroup wristMotorGroup = SmartMotorGroup("WristMotorGroup", {20});
+        SmartMotorGroup grabberMotors = SmartMotorGroup("GrabberMotors", {10});
+        SmartMotorGroup wristMotorGroup = SmartMotorGroup("WristMotorGroup", {9});
 
         // Sensors
 
@@ -61,6 +60,8 @@ namespace devils
         IntakeSystem intake = IntakeSystem(topIntakeMotors, bottomIntakeMotors, throughtakeIntakeMotors);
         std::shared_ptr<ScoreTask> scorer = std::make_shared<ScoreTask>(wrist, lift, grabber);
 
+        RotationSensor verticalSensor = RotationSensor("VerticalOdom", -18);
+        RotationSensor horizontalSensor = RotationSensor("HorizontalOdom", -19);
         InertialSensor imu = InertialSensor("IMU", 14);
 
         std::shared_ptr<SwerveOdometry2> odometry = std::make_shared<SwerveOdometry2>(
@@ -80,6 +81,8 @@ namespace devils
         VBValue<float> currentLiftPosition = VBValue("LiftPosition", 0.0f);
         VBValue<float> targetLiftPosition = VBValue("LiftTarget", 0.0f);
         VBValue<float> liftError = VBValue("Lift Error", 0.0f);
+
+        //VBOdom odom = VBOdom("swodo", odometry);
         
 
         PJRobot()
@@ -216,10 +219,13 @@ namespace devils
                     }    
 
                     // uses wrist down state to grab vertical stacks
-                    if (wristDownButton && lift.getAveragePosition() < 1.5)
+                    if (wristDownButton)
                         wrist.setTarget(0);
                     else if (!wristDownButton && !matchLoadButton && (lift.getAveragePosition() < 1.5f))
                         wrist.setTarget(-1);
+                    else if (!wristDownButton && lift.getAveragePosition() >= 1.5)
+                        wrist.setTarget(1);
+
 
                     grabber.moveGrabber(0.75f);
 
