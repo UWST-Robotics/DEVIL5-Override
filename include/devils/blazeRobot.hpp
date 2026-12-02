@@ -2,7 +2,7 @@
 
 #include "./devilLib/devils.h"
 #include "./autonomous/matchAuto.hpp"
-//#include "./autonomous/skillsAuto.hpp"
+// #include "./autonomous/skillsAuto.hpp"
 #include "./autonomous/testingAuto.hpp"
 #include "./autonomous/moaSkillsAuto.hpp"
 #include "./autonomous/moaSkillsAutoNew.hpp"
@@ -34,19 +34,18 @@ namespace devils
         SmartMotorGroup backRightMotorA = SmartMotorGroup("BackRightMotorA", {18});
         SmartMotorGroup backRightMotorB = SmartMotorGroup("BackRightMotorB", {19});
 
-        ADIAnalogInput frontLeftEncoder = ADIAnalogInput("FrontLeftEncoder", 'A', true);
+        ADIAnalogInput frontLeftEncoder = ADIAnalogInput("FrontLeftEncoder", 'A', false);
         ADIAnalogInput frontRightEncoder = ADIAnalogInput("FrontRightEncoder", 'B', true);
         ADIAnalogInput backLeftEncoder = ADIAnalogInput("BackLeftEncoder", 'C', false);
         ADIAnalogInput backRightEncoder = ADIAnalogInput("BackRightEncoder", 'D', false);
-        
+
         SwerveConstants swerveConstants = SwerveConstants(0, 9.0, 10.5);
-        SwerveModule frontLeftModule = SwerveModule(frontLeftMotorA, frontLeftMotorB, frontLeftEncoder, swerveConstants, 0, 1.35);
+        SwerveModule frontLeftModule = SwerveModule(frontLeftMotorA, frontLeftMotorB, frontLeftEncoder, swerveConstants, 0, 2.25);
         SwerveModule frontRightModule = SwerveModule(frontRightMotorA, frontRightMotorB, frontRightEncoder, swerveConstants, 1, 1.7);
         SwerveModule backLeftModule = SwerveModule(backLeftMotorA, backLeftMotorB, backLeftEncoder, swerveConstants, 2, 0.5);
         SwerveModule backRightModule = SwerveModule(backRightMotorA, backRightMotorB, backRightEncoder, swerveConstants, 3, 5.15);
         SwerveChassis swerve = SwerveChassis(
-            frontLeftModule, frontRightModule, backLeftModule, backRightModule, swerveConstants, false
-        );
+            frontLeftModule, frontRightModule, backLeftModule, backRightModule, swerveConstants, false);
 
         // Pneumatics
         ADIPneumaticGroup togglesPnematics = ADIPneumaticGroup("TogglePneumatics", {'H'}, true);
@@ -77,7 +76,7 @@ namespace devils
             swerveConstants);
 
         // Displays
-        //std::shared_ptr<DevilBotsDisplay> devilBotsDisplay = std::make_shared<DevilBotsDisplay>();
+        // std::shared_ptr<DevilBotsDisplay> devilBotsDisplay = std::make_shared<DevilBotsDisplay>();
         std::shared_ptr<ToastDisplay> toastDisplay = std::make_shared<ToastDisplay>();
 
         // Vexbridge (yikes)
@@ -90,7 +89,7 @@ namespace devils
         VBValue<float> targetLiftPosition = VBValue("LiftTarget", 0.0f);
         VBValue<float> liftError = VBValue("Lift Error", 0.0f);
 
-        //VBOdom odom = VBOdom("swodo", odometry);
+        // VBOdom odom = VBOdom("swodo", odometry);
 
         BlazeRobot()
         {
@@ -99,13 +98,13 @@ namespace devils
             odometry->useIMU(&imu);
             odometry->start();
 
-            //devilBotsDisplay->start();
+            // devilBotsDisplay->start();
             toastDisplay->start();
 
             constexpr auto joystickOptions = ControllerAxis::Options{
-                .deadzone = 0.05f, // <-- Minimum input to register
+                .deadzone = 0.05f,      // <-- Minimum input to register
                 .startingValue = 0.05f, // <-- Jumps to 15% to overcome motor friction
-                .exponent = 3.0f // <-- Cubes the input for finer control at low speeds
+                .exponent = 3.0f        // <-- Cubes the input for finer control at low speeds
             };
             // Drive controls
             mainController.leftX.setOptions(joystickOptions);
@@ -198,7 +197,8 @@ namespace devils
                 }
                 // swerve.home();
 
-                if(resetFieldCentricButton){
+                if (resetFieldCentricButton)
+                {
                     swerve.calibrateFieldCentric();
                 }
 
@@ -220,9 +220,9 @@ namespace devils
                     // Fine tweak the lift position with the right joystick
                     // lift.globalLiftOffset += rightY * 0.05;
 
-                    
                     // Testing flag to not run motors all the time
-                    if (!testQuietly){
+                    if (!testQuietly)
+                    {
                         // run grabber
                         if (grabberOutButton)
                             grabber.moveGrabber(-1);
@@ -238,7 +238,7 @@ namespace devils
                     // Should more efficiently move the wrist
                     if (wristUp)
                     {
-                        wrist.setTarget(wrist.targetState + 1); 
+                        wrist.setTarget(wrist.targetState + 1);
                         // prevent objects from clipping when placed in grabber by intake
                         if (lift.getTargetPosition() <= 1.0f)
                         {
@@ -254,7 +254,7 @@ namespace devils
                     {
                         // if (wrist.getTargetState() - 1 < 0 && lift.getTargetPosition() >= 1.0f)
                         //     wrist.setTarget(wrist.targetState); // prevent wrist from going to down position when lift is raised
-                        
+
                         wrist.setTarget(wrist.targetState - 1);
                     }
 
@@ -264,7 +264,8 @@ namespace devils
                 }
 
                 // Testing flag to make things nicer while working on other things
-                if (!testQuietly) {
+                if (!testQuietly)
+                {
                     if (intakeInButton)
                     {
                         intake.matchLoad(1.0f);
@@ -272,11 +273,9 @@ namespace devils
                     }
                     else
                     {
-                        intake.runIntake(rightY);                   
+                        intake.runIntake(rightY);
                     }
                 }
-
-                
 
                 // if(wristUp){
                 //     wrist.moveUp();
