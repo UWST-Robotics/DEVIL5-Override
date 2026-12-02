@@ -1,8 +1,8 @@
 #pragma once
 
 #include "./devilLib/devils.h"
-#include "./autonomous/matchAuto.hpp"
-//#include "./autonomous/skillsAuto.hpp"
+#include "./autonomous/matchAutoPj.hpp"
+// #include "./autonomous/skillsAuto.hpp"
 #include "./autonomous/moaSkillsAutoNew.hpp"
 #include "./autonomous/scuffedRiceLakeAuto.hpp"
 #include "./subsystems/liftSystem.hpp"
@@ -13,7 +13,7 @@
 #include "devils/devilLib/chassis/swerveChassis.hpp"
 
 namespace devils
-{ 
+{
     struct PJRobot : Robot
     {
         // Swerve Modules
@@ -30,15 +30,14 @@ namespace devils
         ADIAnalogInput frontRightEncoder = ADIAnalogInput("FrontRightEncoder", 'B', false);
         ADIAnalogInput backLeftEncoder = ADIAnalogInput("BackLeftEncoder", 'C', false);
         ADIAnalogInput backRightEncoder = ADIAnalogInput("BackRightEncoder", 'D', false);
-        
+
         SwerveConstants swerveConstants = SwerveConstants(0, 9.0, 10.5);
-        SwerveModule frontLeftModule = SwerveModule(frontLeftMotorA, frontLeftMotorB, frontLeftEncoder, swerveConstants, 0, -1);
+        SwerveModule frontLeftModule = SwerveModule(frontLeftMotorA, frontLeftMotorB, frontLeftEncoder, swerveConstants, 0, 2.14);
         SwerveModule frontRightModule = SwerveModule(frontRightMotorA, frontRightMotorB, frontRightEncoder, swerveConstants, 1, -0.8);
         SwerveModule backLeftModule = SwerveModule(backLeftMotorA, backLeftMotorB, backLeftEncoder, swerveConstants, 2, 1.50);
         SwerveModule backRightModule = SwerveModule(backRightMotorA, backRightMotorB, backRightEncoder, swerveConstants, 3, 0.35);
         SwerveChassis swerve = SwerveChassis(
-            frontLeftModule, frontRightModule, backLeftModule, backRightModule, swerveConstants, false
-        );
+            frontLeftModule, frontRightModule, backLeftModule, backRightModule, swerveConstants, false);
 
         // Pneumatics
         ADIPneumaticGroup togglesPnematics = ADIPneumaticGroup("TogglePneumatics", {'H'}, true);
@@ -69,7 +68,7 @@ namespace devils
             swerveConstants);
 
         // Displays
-        //std::shared_ptr<DevilBotsDisplay> devilBotsDisplay = std::make_shared<DevilBotsDisplay>();
+        // std::shared_ptr<DevilBotsDisplay> devilBotsDisplay = std::make_shared<DevilBotsDisplay>();
         std::shared_ptr<ToastDisplay> toastDisplay = std::make_shared<ToastDisplay>();
 
         // Vexbridge (yikes)
@@ -82,8 +81,7 @@ namespace devils
         VBValue<float> targetLiftPosition = VBValue("LiftTarget", 0.0f);
         VBValue<float> liftError = VBValue("Lift Error", 0.0f);
 
-        //VBOdom odom = VBOdom("swodo", odometry);
-        
+        // VBOdom odom = VBOdom("swodo", odometry);
 
         PJRobot()
         {
@@ -92,13 +90,13 @@ namespace devils
             odometry->useIMU(&imu);
             odometry->start();
 
-            //devilBotsDisplay->start();
+            // devilBotsDisplay->start();
             toastDisplay->start();
 
             constexpr auto joystickOptions = ControllerAxis::Options{
-                .deadzone = 0.05f, // <-- Minimum input to register
+                .deadzone = 0.05f,      // <-- Minimum input to register
                 .startingValue = 0.05f, // <-- Jumps to 15% to overcome motor friction
-                .exponent = 3.0f // <-- Cubes the input for finer control at low speeds
+                .exponent = 3.0f        // <-- Cubes the input for finer control at low speeds
             };
             // Drive controls
             mainController.leftX.setOptions(joystickOptions);
@@ -124,8 +122,9 @@ namespace devils
         void autonomous() override
         {
             imu.waitUntilDoneCalibrated();
-            // MoaSkillsAutoNew::run(swerve, *odometry.get(), lift, claw, false);
-            //TestingAuto::run(swerve, *odometry.get(), lift, claw);
+            // MoaSkillsAutoNew::run(swerve, *odometry.get(), lift, claw, true);
+            MatchAutoPj::run(swerve, lift, wrist, grabber, intake, togglesPnematics, *odometry.get());
+            // TestingAuto::run(swerve, *odometry.get());
         }
 
         void opcontrol() override
@@ -135,10 +134,10 @@ namespace devils
 
             // True to not run the outtake or intake
             bool testQuietly = false;
-            
+
             float liftTarget = 0;
             bool extended = false;
-            
+
             // Loop
             while (true)
             {
@@ -178,7 +177,8 @@ namespace devils
                 }
                 // swerve.home();
 
-                if(resetFieldCentricButton){
+                if (resetFieldCentricButton)
+                {
                     swerve.calibrateFieldCentric();
                 }
 
@@ -216,7 +216,7 @@ namespace devils
                         lift.moveToPosition(0.0f);
                         wrist.setTarget(-1);
                         extended = false;
-                    }    
+                    }
 
                     // uses wrist down state to grab vertical stacks
                     if (wristDownButton)
@@ -226,7 +226,6 @@ namespace devils
                     else if (!wristDownButton && lift.getAveragePosition() >= 1.5)
                         wrist.setTarget(1);
 
-
                     grabber.moveGrabber(0.75f);
 
                     // Moves the wrist to the up position whenever the lift is going up
@@ -235,7 +234,8 @@ namespace devils
                 }
 
                 // Testing flag to make things nicer while working on other things
-                if (!testQuietly) {
+                if (!testQuietly)
+                {
                     if (intakeButton)
                     {
                         intake.runIntake(1.0f);
@@ -248,13 +248,13 @@ namespace devils
                     }
                     else if (matchLoadButton)
                     {
-                        intake.matchLoad(1.0f);                   
+                        intake.matchLoad(1.0f);
                         throughtakeIntakeMotors.move(0.25f);
                         wrist.setTarget(-1);
                     }
                     else
                     {
-                        intake.runIntake(0);                   
+                        intake.runIntake(0);
                         throughtakeIntakeMotors.move(0.0f);
                     }
                 }
@@ -283,7 +283,6 @@ namespace devils
                 // Delay to prevent the CPU from being overloaded
                 pros::delay(10);
             }
-        
         }
 
         void disabled() override
