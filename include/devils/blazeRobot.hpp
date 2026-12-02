@@ -35,7 +35,7 @@ namespace devils
         SmartMotorGroup backRightMotorB = SmartMotorGroup("BackRightMotorB", {19});
 
         ADIAnalogInput frontLeftEncoder = ADIAnalogInput("FrontLeftEncoder", 'A', false);
-        ADIAnalogInput frontRightEncoder = ADIAnalogInput("FrontRightEncoder", 'B', false);
+        ADIAnalogInput frontRightEncoder = ADIAnalogInput("FrontRightEncoder", 'B', true);
         ADIAnalogInput backLeftEncoder = ADIAnalogInput("BackLeftEncoder", 'C', false);
         ADIAnalogInput backRightEncoder = ADIAnalogInput("BackRightEncoder", 'D', false);
 
