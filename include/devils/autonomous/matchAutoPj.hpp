@@ -84,7 +84,7 @@ namespace devils
             autoBuilder.driveToHolonomic({-48.0, 31.3, Units::degToRad(-112.5)})->startSync();
             // Score
             autoBuilder.driveToHolonomic({-53.1, 60.4, Units::degToRad(-180)})->startSync();
-            autoBuilder.driveToHolonomic({-56.1, 60.4, Units::degToRad(-180)})->startSync();
+            autoBuilder.driveToHolonomic({-58.1, 60.4, Units::degToRad(-180)})->startSync();
             // Intake
             pros::delay(1500);
 
