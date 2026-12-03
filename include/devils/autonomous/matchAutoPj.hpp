@@ -63,43 +63,49 @@ namespace devils
             // Deploy and raise lift 1
             autoBuilder.driveToHolonomic({-50, 19, Units::degToRad(135)})->startSync();
             // Score
+            pros::delay(750);
+
             autoBuilder.driveToHolonomic({-56.1, 25, Units::degToRad(180)})->startSync();
             autoBuilder.driveToHolonomic({-53.1, 60.4, Units::degToRad(-180)})->startSync();
             autoBuilder.driveToHolonomic({-58.1, 60.4, Units::degToRad(180)})->startSync();
             // Wait and intake
-            pros::delay(1500);
+            pros::delay(2500);
 
             autoBuilder.driveToHolonomic({-53.1, 60.4, Units::degToRad(-180)})->startSync();
             // Lift 2
-            autoBuilder.driveToHolonomic({-48.0, 31.3, Units::degToRad(-112.5)})->startSync();
+            autoBuilder.driveToHolonomic({-47.55, 32.8, Units::degToRad(-112.5)})->startSync(); // coord of goal
             // Score
+            pros::delay(750);
+
             autoBuilder.driveToHolonomic({-53.1, 60.4, Units::degToRad(-180)})->startSync();
             autoBuilder.driveToHolonomic({-58.1, 60.4, Units::degToRad(-180)})->startSync();
 
             // Intake
-            pros::delay(1500);
+            pros::delay(2500);
 
             autoBuilder.driveToHolonomic({-53.1, 60.4, Units::degToRad(-180)})->startSync();
             // Lift 3
-            autoBuilder.driveToHolonomic({-48.0, 31.3, Units::degToRad(-112.5)})->startSync();
+            autoBuilder.driveToHolonomic({-47.55, 32.8, Units::degToRad(-112.5)})->startSync();
             // Score
+            pros::delay(750);
             autoBuilder.driveToHolonomic({-53.1, 60.4, Units::degToRad(-180)})->startSync();
             autoBuilder.driveToHolonomic({-58.1, 60.4, Units::degToRad(-180)})->startSync();
             // Intake
-            pros::delay(1500);
+            pros::delay(2500);
 
             autoBuilder.driveToHolonomic({-53.1, 60.4, Units::degToRad(-180)})->startSync();
             // Lift 4
-            autoBuilder.driveToHolonomic({-48.0, 31.3, Units::degToRad(-112.5)})->startSync();
+            autoBuilder.driveToHolonomic({-47.55, 32.8, Units::degToRad(-112.5)})->startSync();
             // Score
+            pros::delay(750);
             autoBuilder.driveToHolonomic({-53.1, 60.4, Units::degToRad(-180)})->startSync();
             autoBuilder.driveToHolonomic({-58.1, 60.4, Units::degToRad(-180)})->startSync();
             // Intake
-            pros::delay(1500);
+            pros::delay(2500);
 
             autoBuilder.driveToHolonomic({-53.1, 60.4, Units::degToRad(-180)})->startSync();
             // Lift 5
-            autoBuilder.driveToHolonomic({-48.0, 31.3, Units::degToRad(-112.5)})->startSync();
+            autoBuilder.driveToHolonomic({-47.55, 32.8, Units::degToRad(-112.5)})->startSync();
             // Score and reset
             autoBuilder.driveToHolonomic({-56.1, 34.7, Units::degToRad(-90)})->startSync();
             autoBuilder.driveToHolonomic({-56.1, 6.8, Units::degToRad(-90)})->startSync();
