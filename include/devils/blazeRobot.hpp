@@ -155,9 +155,9 @@ namespace devils
             {
                 // Take Controller Inputs
                 const float leftY = -mainController.leftY;
-                const float leftX = mainController.leftX;
+                const float leftX = -mainController.leftX;
                 const float rightY = mainController.rightY;
-                const float rightX = -mainController.rightX;
+                float rightX;
 
                 // Lift inputs
                 bool upOnePinButton = mainController.r1;
@@ -180,6 +180,22 @@ namespace devils
                 bool intakeInButton = mainController.y;
                 bool intakeOutButton = mainController.right;
 
+                // Testing flag to make things nicer while working on other things
+                if (!testQuietly)
+                {
+                    if (intakeInButton)
+                    {
+                        intake.matchLoad(1.0f);
+                        wrist.setTarget(-1);
+                        rightX = -mainController.rightX;
+                    }
+                    else
+                    {
+                        intake.runIntake(rightY);
+                        rightX = mainController.rightX;
+                    }
+                }
+
                 // Drive the robot with the left joystick
                 // Turn the robot with the right joystick
                 // Drive the robot
@@ -192,7 +208,9 @@ namespace devils
                 }
                 else
                 {
-                    swerve.move(leftY, leftX, rightX);
+                    // swerve.move(leftY, leftX, rightX); // aiden controls
+                    swerve.move(leftY, rightX, leftX); // normal controls
+
                     // swerve.moveFieldCentric(leftY, rightX, leftX, heading);
                 }
                 // swerve.home();
@@ -261,20 +279,6 @@ namespace devils
                     // Moves the wrist to the up position whenever the lift is going up
                     // if (lift.getTargetPosition() > lift.getAveragePosition())
                     //     wrist.moveUp();
-                }
-
-                // Testing flag to make things nicer while working on other things
-                if (!testQuietly)
-                {
-                    if (intakeInButton)
-                    {
-                        intake.matchLoad(1.0f);
-                        wrist.setTarget(-1);
-                    }
-                    else
-                    {
-                        intake.runIntake(rightY);
-                    }
                 }
 
                 // if(wristUp){

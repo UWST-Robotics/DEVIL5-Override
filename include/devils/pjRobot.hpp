@@ -114,6 +114,8 @@ namespace devils
             mainController.l1.setMode(ControllerButton::JUST_PRESSED);
             mainController.l2.setMode(ControllerButton::JUST_PRESSED);
             mainController.down.setMode(ControllerButton::PRESSED);
+            mainController.right.setMode(ControllerButton::JUST_PRESSED);
+
 
             lift.calibrateLift();
             scorer->start();
