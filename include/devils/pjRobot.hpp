@@ -116,7 +116,6 @@ namespace devils
             mainController.down.setMode(ControllerButton::PRESSED);
             mainController.right.setMode(ControllerButton::JUST_PRESSED);
 
-
             lift.calibrateLift();
             scorer->start();
         }
@@ -137,8 +136,10 @@ namespace devils
             // True to not run the outtake or intake
             bool testQuietly = false;
 
-            float liftTarget = 0;
+            float liftTarget = lift.pinsToInches(1);
             bool extended = false;
+
+            bool justScored = false;
 
             // Loop
             while (true)
@@ -190,14 +191,17 @@ namespace devils
                     {
                         if (lift.getTargetPosition() == 0.0f)
                             wrist.setTarget(0);
-                        lift.moveToPosition(lift.getTargetPosition() + lift.pinsToInches(1)); // Move up one pin
+                        lift.moveToPosition(lift.getTargetPosition() + lift.pinsToInches(0.5f)); // Move up .5 pins
                         liftTarget = lift.getTargetPosition();
                     }
                     else if (downOnePinButton)
                     {
-                        lift.moveToPosition(lift.getTargetPosition() + lift.pinsToInches(-1)); // Move down one pin
+                        lift.moveToPosition(lift.getTargetPosition() + lift.pinsToInches(-0.5f)); // Move down .5 pins
                         liftTarget = lift.getTargetPosition();
                     }
+
+                    if (liftTarget == 0)
+                        liftTarget = lift.getTargetPosition() + lift.pinsToInches(1);
 
                     // Fine tweak the lift position with the right joystick
                     // lift.globalLiftOffset += rightY * 0.05;
@@ -207,23 +211,29 @@ namespace devils
                         togglesPnematics.setExtended(!togglesPnematics.getExtended());
                     }
 
-                    if (extendButton && !extended)
+                    if (extendButton && !extended && !justScored)
                     {
                         lift.moveToPosition(liftTarget);
                         wrist.setTarget(0);
                         extended = true;
                     }
-                    else if (!extendButton && extended)
+                    else if (!extendButton && extended && !justScored)
                     {
                         lift.moveToPosition(0.0f);
                         wrist.setTarget(-1);
                         extended = false;
                     }
 
+                    if (wristDownButton && justScored)
+                    {
+                        wrist.setTarget(-1);
+                        justScored = false;
+                    }
+
                     // uses wrist down state to grab vertical stacks
                     if (wristDownButton)
                         wrist.setTarget(0);
-                    else if (!wristDownButton && !matchLoadButton && (lift.getAveragePosition() < 1.5f))
+                    else if (!wristDownButton && !matchLoadButton && (lift.getAveragePosition() < 1.5f) && !justScored)
                         wrist.setTarget(-1);
                     else if (!wristDownButton && lift.getAveragePosition() >= 1.5)
                         wrist.setTarget(1);
@@ -241,29 +251,39 @@ namespace devils
                     if (intakeButton)
                     {
                         intake.runIntake(1.0f);
-                        throughtakeIntakeMotors.move(0.25f);
+                        if (justScored)
+                        {
+                            wrist.setTarget(-1);
+                            justScored = false;
+                        }
                     }
                     else if (outtakeButton)
                     {
                         intake.runIntake(-1.0f);
-                        throughtakeIntakeMotors.move(-0.25f);
+
+                        if (justScored)
+                        {
+                            wrist.setTarget(-1);
+                            justScored = false;
+                        }
                     }
                     else if (matchLoadButton)
                     {
                         intake.matchLoad(1.0f);
-                        throughtakeIntakeMotors.move(0.25f);
                         wrist.setTarget(-1);
+                        justScored = false;
                     }
                     else
                     {
                         intake.runIntake(0);
-                        throughtakeIntakeMotors.move(0.0f);
                     }
                 }
 
                 if (scoreButton)
                 {
+                    // extended = false;
                     scorer->setIsScore(!scorer->getIsScore());
+                    justScored = true;
                 }
 
                 wrist.update();
