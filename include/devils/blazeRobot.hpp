@@ -48,7 +48,7 @@ namespace devils
             frontLeftModule, frontRightModule, backLeftModule, backRightModule, swerveConstants, false);
 
         // Pneumatics
-        ADIPneumaticGroup togglesPnematics = ADIPneumaticGroup("TogglePneumatics", {'H'}, true);
+        ADIPneumaticGroup togglesPnematics = ADIPneumaticGroup("TogglePneumatics", {'H'}, false);
         // Motors
         SmartMotorGroup liftMotorsLeft = SmartMotorGroup("LiftMotorsLeft", {6, 8});
         SmartMotorGroup liftMotorsRight = SmartMotorGroup("LiftMotorsRight", {-7, -12});
@@ -157,7 +157,7 @@ namespace devils
                 const float leftY = -mainController.leftY;
                 const float leftX = -mainController.leftX;
                 const float rightY = mainController.rightY;
-                float rightX;
+                const float rightX = mainController.rightX;
 
                 // Lift inputs
                 bool upOnePinButton = mainController.r1;
@@ -187,12 +187,10 @@ namespace devils
                     {
                         intake.matchLoad(1.0f);
                         wrist.setTarget(-1);
-                        rightX = -mainController.rightX;
                     }
                     else
                     {
                         intake.runIntake(rightY);
-                        rightX = mainController.rightX;
                     }
                 }
 
@@ -202,9 +200,9 @@ namespace devils
                 // Plant if we aren't moving
                 if (leftY == 0 && leftX == 0 && rightX == 0)
                 {
-                    // swerve.plant();
+                    swerve.plant();
                     // swerve.move(0, 0, 0);
-                    swerve.home();
+                    // swerve.home();
                 }
                 else
                 {

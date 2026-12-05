@@ -40,7 +40,7 @@ namespace devils
             frontLeftModule, frontRightModule, backLeftModule, backRightModule, swerveConstants, false);
 
         // Pneumatics
-        ADIPneumaticGroup togglesPnematics = ADIPneumaticGroup("TogglePneumatics", {'H'}, true);
+        ADIPneumaticGroup togglesPnematics = ADIPneumaticGroup("TogglePneumatics", {'H'}, false);
         // Motors
         SmartMotorGroup liftMotorsLeft = SmartMotorGroup("LiftMotorsLeft", {6, 8});
         SmartMotorGroup liftMotorsRight = SmartMotorGroup("LiftMotorsRight", {-7, -12});
@@ -105,11 +105,11 @@ namespace devils
             mainController.rightY.setOptions(joystickOptions);
 
             // mainController.right.setMode(ControllerButton::JUST_PRESSED);
-            mainController.r1.setMode(ControllerButton::TOGGLED);
+            mainController.r1.setMode(ControllerButton::JUST_PRESSED);
             mainController.y.setMode(ControllerButton::PRESSED);
             mainController.a.setMode(ControllerButton::PRESSED);
             mainController.b.setMode(ControllerButton::PRESSED);
-            mainController.left.setMode(ControllerButton::JUST_PRESSED);
+            // mainController.left.setMode(ControllerButton::JUST_PRESSED);
             mainController.r2.setMode(ControllerButton::JUST_PRESSED);
             mainController.l1.setMode(ControllerButton::JUST_PRESSED);
             mainController.l2.setMode(ControllerButton::JUST_PRESSED);
@@ -169,9 +169,9 @@ namespace devils
                 // Plant if we aren't moving
                 if (leftY == 0 && leftX == 0 && rightX == 0)
                 {
-                    // swerve.plant();
+                    swerve.plant();
                     // swerve.move(0, 0, 0);
-                    swerve.home();
+                    //swerve.home();
                 }
                 else
                 {
@@ -217,7 +217,7 @@ namespace devils
                         wrist.setTarget(0);
                         extended = true;
                     }
-                    else if (!extendButton && extended && !justScored)
+                    else if (extendButton && extended && !justScored)
                     {
                         lift.moveToPosition(0.0f);
                         wrist.setTarget(-1);
@@ -231,12 +231,14 @@ namespace devils
                     }
 
                     // uses wrist down state to grab vertical stacks
-                    if (wristDownButton)
+                    if (wristDownButton && (lift.getAveragePosition() < 1.5f))
                         wrist.setTarget(0);
+                    else if (wristDownButton && (lift.getAveragePosition() >= 1.5f))
+                        wrist.setTarget(1);
                     else if (!wristDownButton && !matchLoadButton && (lift.getAveragePosition() < 1.5f) && !justScored)
                         wrist.setTarget(-1);
-                    else if (!wristDownButton && lift.getAveragePosition() >= 1.5)
-                        wrist.setTarget(1);
+                    else if (!wristDownButton && lift.getAveragePosition() >= 1.5 && !justScored)
+                        wrist.setTarget(0);
 
                     grabber.moveGrabber(0.75f);
 
@@ -260,6 +262,7 @@ namespace devils
                     else if (outtakeButton)
                     {
                         intake.runIntake(-1.0f);
+                        grabber.moveGrabber(-1.0f);
 
                         if (justScored)
                         {
@@ -281,9 +284,9 @@ namespace devils
 
                 if (scoreButton)
                 {
-                    // extended = false;
                     scorer->setIsScore(!scorer->getIsScore());
                     justScored = true;
+                    extended = false;
                 }
 
                 wrist.update();

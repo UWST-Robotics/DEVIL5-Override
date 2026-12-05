@@ -17,6 +17,7 @@ namespace devils{
             float neutralDelay = 0.25f;
             float upDelay = 0.35f;
             float lowerLiftDelay = 0.25f;
+            float smallLiftDelay = 0.175f;
             Timer timer = Timer(0);
             bool isScore = false;
             int step = 0;
@@ -74,8 +75,8 @@ namespace devils{
             }
             if (step == 2)
             {
-                grabber.moveGrabber(-100);
-                timer.setDuration(upDelay);
+                lift.moveToPosition(lift.getAveragePosition() - 2);
+                timer.setDuration(smallLiftDelay);
                 timer.start();
                 step = 3;
             }
@@ -83,18 +84,38 @@ namespace devils{
             {
                 if (timer.getIsFinished())
                 {
-                    grabber.moveGrabber(100);
+                    grabber.moveGrabber(-100);
+                    timer.setDuration(smallLiftDelay);
+                    timer.start();
                     step = 4;
                 }
             }
             if (step == 4)
             {
+                if (timer.getIsFinished())
+                {
+                    lift.moveToPosition(lift.getAveragePosition() + 2);
+                    timer.setDuration(upDelay);
+                    timer.start();
+                    step = 5;
+                }
+            }
+            if (step == 5)
+            {
+                if (timer.getIsFinished())
+                {
+                    grabber.moveGrabber(100);
+                    step = 6;
+                }
+            }
+            if (step == 6)
+            {
                 wrist.setTarget(1);
                 timer.setDuration(lowerLiftDelay);
                 timer.start();
-                step = 5;
+                step = 7;
             }
-            if (step == 5)
+            if (step == 7)
             {
                 if (timer.getIsFinished())
                 {
