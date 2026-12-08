@@ -136,7 +136,7 @@ namespace devils
             // True to not run the outtake or intake
             bool testQuietly = false;
 
-            float liftTarget = lift.pinsToInches(1);
+            float liftTarget = lift.pinsToInches(0.5f);
             bool extended = false;
 
             bool justScored = false;
@@ -189,19 +189,27 @@ namespace devils
                 {
                     if (upOnePinButton)
                     {
-                        if (lift.getTargetPosition() == 0.0f)
-                            wrist.setTarget(0);
-                        lift.moveToPosition(lift.getTargetPosition() + lift.pinsToInches(0.5f)); // Move up .5 pins
-                        liftTarget = lift.getTargetPosition();
+                        if (extended)
+                        {
+                            lift.moveToPosition(lift.getTargetPosition() + lift.pinsToInches(0.5f)); // Move up .5 pins
+                            liftTarget = lift.getTargetPosition();
+                        }
+                        else
+                            liftTarget += lift.pinsToInches(0.5f);
                     }
                     else if (downOnePinButton)
                     {
-                        lift.moveToPosition(lift.getTargetPosition() + lift.pinsToInches(-0.5f)); // Move down .5 pins
-                        liftTarget = lift.getTargetPosition();
+                        if (extended)
+                        {
+                            lift.moveToPosition(lift.getTargetPosition() + lift.pinsToInches(-0.5f)); // Move down .5 pins
+                            liftTarget = lift.getTargetPosition();
+                        }
+                        else
+                            liftTarget -= lift.pinsToInches(0.5f);
                     }
 
                     if (liftTarget == 0)
-                        liftTarget = lift.getTargetPosition() + lift.pinsToInches(1);
+                        liftTarget = lift.getTargetPosition() + lift.pinsToInches(0.5f);
 
                     // Fine tweak the lift position with the right joystick
                     // lift.globalLiftOffset += rightY * 0.05;
@@ -237,7 +245,7 @@ namespace devils
                         wrist.setTarget(1);
                     else if (!wristDownButton && !matchLoadButton && (lift.getAveragePosition() < 1.5f) && !justScored)
                         wrist.setTarget(-1);
-                    else if (!wristDownButton && lift.getAveragePosition() >= 1.5 && !justScored)
+                    else if (!wristDownButton && lift.getAveragePosition() >= 1.5f && !justScored)
                         wrist.setTarget(0);
 
                     grabber.moveGrabber(0.75f);
@@ -262,7 +270,8 @@ namespace devils
                     else if (outtakeButton)
                     {
                         intake.runIntake(-1.0f);
-                        grabber.moveGrabber(-1.0f);
+                        if (lift.getTargetPosition() == 0)
+                            grabber.moveGrabber(-1.0f);
 
                         if (justScored)
                         {
