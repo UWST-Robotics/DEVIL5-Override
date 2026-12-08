@@ -17,7 +17,7 @@ namespace devils
     {
     public:
         float fieldCentricHeadingOffset;
-        float constantFCHeadingOffset = M_PI/2.0;
+        float constantFCHeadingOffset = -M_PI/2.0;
         float globalHeading;
         /**
          * Creates a new swerve chassis.
