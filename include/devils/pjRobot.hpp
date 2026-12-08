@@ -219,13 +219,13 @@ namespace devils
                         togglesPnematics.setExtended(!togglesPnematics.getExtended());
                     }
 
-                    if (extendButton && !extended && !justScored)
+                    if (extendButton && !extended /*&& !justScored */)
                     {
                         lift.moveToPosition(liftTarget);
                         wrist.setTarget(0);
                         extended = true;
                     }
-                    else if (extendButton && extended && !justScored)
+                    else if (extendButton && extended /*&& !justScored */)
                     {
                         lift.moveToPosition(0.0f);
                         wrist.setTarget(-1);
