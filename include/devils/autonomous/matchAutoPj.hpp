@@ -47,17 +47,17 @@ namespace devils
 
             AutoBuilder autoBuilder = AutoBuilder(chassis, odometry);
             autoBuilder.jumpTo({-60.6, 1.5, Units::degToRad(0)});
-            autoBuilder.driveToHolonomic({-52.1 + 4, 1.7, Units::degToRad(90)})->startSync();
+            // autoBuilder.driveToHolonomic({-52.1 + 4, 1.7, Units::degToRad(90)})->startSync();
             // autoBuilder.rotateTo(0)->startSync();
             grabberStep->setTargetSpeed(1);
-            togglePneumatics.setExtended(true);
+            // togglePneumatics.setExtended(true);
 
             // toggle
-            autoBuilder.driveToHolonomic({-61.9, 1.4, Units::degToRad(90)})->startSync();
-            autoBuilder.driveToHolonomic({-52.1, 1.4, Units::degToRad(90)})->startSync();
-            autoBuilder.driveToHolonomic({-61.9, 1.6, Units::degToRad(90)})->startSync();
+            // autoBuilder.driveToHolonomic({-61.9, 1.4, Units::degToRad(90)})->startSync();
+            // autoBuilder.driveToHolonomic({-52.1, 1.4, Units::degToRad(90)})->startSync();
+            // autoBuilder.driveToHolonomic({-61.9, 1.6, Units::degToRad(90)})->startSync();
 
-            togglePneumatics.setExtended(false);
+            // togglePneumatics.setExtended(false);
 
             // toggle
             // Deploy and raise lift 1
@@ -67,7 +67,7 @@ namespace devils
             autoBuilder.driveToHolonomic({-50, 19, Units::degToRad(135)})->startSync();
             // Score preload
             scorer->setIsScore(!scorer->getIsScore()); // scores and resets the lift
-            pros::delay(750);
+            pros::delay(700);
 
             autoBuilder.driveToHolonomic({-56.1, 25, Units::degToRad(180)})->startSync();
 
@@ -81,7 +81,7 @@ namespace devils
             // Intake mode on
             intakeStep->setMatchloading(true);
             // Wait
-            pros::delay(1500);
+            pros::delay(1250);
 
             autoBuilder.driveToHolonomic({-53.1, 60.4, Units::degToRad(-180)})->startSync();
             // Deploy and raise lift 2
@@ -90,7 +90,7 @@ namespace devils
             autoBuilder.driveToHolonomic({-47.55, 32.8, Units::degToRad(-112.5)})->startSync(); // coord of goal
             // Score
             scorer->setIsScore(!scorer->getIsScore());
-            pros::delay(750);
+            pros::delay(700);
 
             autoBuilder.driveToHolonomic({-53.1, 60.4, Units::degToRad(-180)})->startSync();
             wristStep->setPosition(-1);
@@ -99,7 +99,7 @@ namespace devils
 
             // Intake
             intakeStep->setMatchloading(true);
-            pros::delay(1500);
+            pros::delay(1250);
 
             autoBuilder.driveToHolonomic({-53.1, 60.4, Units::degToRad(-180)})->startSync();
             // Lift 3
@@ -109,13 +109,13 @@ namespace devils
             autoBuilder.driveToHolonomic({-46.5, 32.8, Units::degToRad(-112.5)})->startSync();
             // Score
             scorer->setIsScore(!scorer->getIsScore());
-            pros::delay(750);
+            pros::delay(700);
             autoBuilder.driveToHolonomic({-53.1, 60.4, Units::degToRad(-180)})->startSync();
             wristStep->setPosition(-1);
             autoBuilder.driveToHolonomic({-59.1, 60.4, Units::degToRad(-180)})->startSync();
             // Intake
             intakeStep->setMatchloading(true);
-            pros::delay(1500);
+            pros::delay(1250);
 
             autoBuilder.driveToHolonomic({-53.1, 60.4, Units::degToRad(-180)})->startSync();
             // Lift 4
@@ -125,7 +125,7 @@ namespace devils
             autoBuilder.driveToHolonomic({-49, 32.8, Units::degToRad(-112.5)})->startSync();
             // Score
             scorer->setIsScore(!scorer->getIsScore());
-            pros::delay(750);
+            pros::delay(700);
 
             // autoBuilder.driveToHolonomic({-53.1, 60.4, Units::degToRad(-180)})->startSync();
             // wristStep->setPosition(-1);
