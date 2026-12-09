@@ -153,8 +153,8 @@ namespace devils
 
             // MOVE TO MIDDLE
             autoBuilder.driveToHolonomic({-42.616, -50.912, Units::degToRad(135)})->startSync();
-            autoBuilder.driveToHolonomic({-21.3, -25.4, Units::degToRad(135)})->startSync();
-            autoBuilder.driveToHolonomic({-13.616, -10.912, Units::degToRad(135)})->startSync();
+            autoBuilder.driveToHolonomic({-46.616, -38.912, Units::degToRad(135)})->startSync();
+            autoBuilder.driveToHolonomic({-10, -10, Units::degToRad(135)})->startSync();
 
             // =====================================
             //     End ofmatch auto

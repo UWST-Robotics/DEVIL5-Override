@@ -77,11 +77,11 @@ namespace devils
             // wrist reset
             autoBuilder.driveToHolonomic({-53.1, 60.4, Units::degToRad(-180)})->startSync();
             wristStep->setPosition(-1);
-            autoBuilder.driveToHolonomic({-58.1, 60.4, Units::degToRad(180)})->startSync(); // posiition of intake
+            autoBuilder.driveToHolonomic({-59.1, 60.4, Units::degToRad(180)})->startSync(); // posiition of intake
             // Intake mode on
             intakeStep->setMatchloading(true);
             // Wait
-            pros::delay(2500);
+            pros::delay(1500);
 
             autoBuilder.driveToHolonomic({-53.1, 60.4, Units::degToRad(-180)})->startSync();
             // Deploy and raise lift 2
@@ -95,59 +95,62 @@ namespace devils
             autoBuilder.driveToHolonomic({-53.1, 60.4, Units::degToRad(-180)})->startSync();
             wristStep->setPosition(-1);
 
-            autoBuilder.driveToHolonomic({-58.1, 60.4, Units::degToRad(-180)})->startSync(); // position of intake
+            autoBuilder.driveToHolonomic({-59.1, 60.4, Units::degToRad(-180)})->startSync(); // position of intake
 
             // Intake
             intakeStep->setMatchloading(true);
-            pros::delay(2500);
+            pros::delay(1500);
 
             autoBuilder.driveToHolonomic({-53.1, 60.4, Units::degToRad(-180)})->startSync();
             // Lift 3
             // Deploy and raise lift 3
             wristStep->setPosition(1);
             lift.moveToPosition(lift.getTargetPosition() + lift.pinsToInches(2.6));
-            autoBuilder.driveToHolonomic({-47.55, 32.8, Units::degToRad(-112.5)})->startSync();
+            autoBuilder.driveToHolonomic({-46.5, 32.8, Units::degToRad(-112.5)})->startSync();
             // Score
             scorer->setIsScore(!scorer->getIsScore());
             pros::delay(750);
             autoBuilder.driveToHolonomic({-53.1, 60.4, Units::degToRad(-180)})->startSync();
             wristStep->setPosition(-1);
-            autoBuilder.driveToHolonomic({-58.1, 60.4, Units::degToRad(-180)})->startSync();
+            autoBuilder.driveToHolonomic({-59.1, 60.4, Units::degToRad(-180)})->startSync();
             // Intake
             intakeStep->setMatchloading(true);
-            pros::delay(2500);
+            pros::delay(1500);
 
             autoBuilder.driveToHolonomic({-53.1, 60.4, Units::degToRad(-180)})->startSync();
             // Lift 4
             // Deploy and raise lift 4
             wristStep->setPosition(1);
             lift.moveToPosition(lift.getTargetPosition() + lift.pinsToInches(3.6));
-            autoBuilder.driveToHolonomic({-47.55, 32.8, Units::degToRad(-112.5)})->startSync();
+            autoBuilder.driveToHolonomic({-49, 32.8, Units::degToRad(-112.5)})->startSync();
             // Score
             scorer->setIsScore(!scorer->getIsScore());
             pros::delay(750);
-            autoBuilder.driveToHolonomic({-53.1, 60.4, Units::degToRad(-180)})->startSync();
-            wristStep->setPosition(-1);
-            autoBuilder.driveToHolonomic({-58.1, 60.4, Units::degToRad(-180)})->startSync();
-            // Intake
-            intakeStep->setMatchloading(true);
-            pros::delay(2500);
 
-            autoBuilder.driveToHolonomic({-53.1, 60.4, Units::degToRad(-180)})->startSync();
-            // Lift 5
-            // Deploy and raise lift 5
-            wristStep->setPosition(1);
-            lift.moveToPosition(lift.getTargetPosition() + lift.pinsToInches(4.6));
-            autoBuilder.driveToHolonomic({-47.55, 32.8, Units::degToRad(-112.5)})->startSync();
-            // Score and reset
-            scorer->setIsScore(!scorer->getIsScore());
-            pros::delay(750);
-            autoBuilder.driveToHolonomic({-56.1, 34.7, Units::degToRad(-112.5)})->startSync();
+            // autoBuilder.driveToHolonomic({-53.1, 60.4, Units::degToRad(-180)})->startSync();
+            // wristStep->setPosition(-1);
+            // autoBuilder.driveToHolonomic({-59.1, 60.4, Units::degToRad(-180)})->startSync();
+            // // Intake
+            // intakeStep->setMatchloading(true);
+            // pros::delay(1500);
+
+            // autoBuilder.driveToHolonomic({-53.1, 60.4, Units::degToRad(-180)})->startSync();
+            // // Lift 5
+            // // Deploy and raise lift 5
+            // wristStep->setPosition(1);
+            // lift.moveToPosition(lift.getTargetPosition() + lift.pinsToInches(4.6));
+            // autoBuilder.driveToHolonomic({-50, 32.8, Units::degToRad(-112.5)})->startSync();
+            // // Score and reset
+            // scorer->setIsScore(!scorer->getIsScore());
+            // pros::delay(750);
+            
+            // move to middle
+            autoBuilder.driveToHolonomic({-56.1, 38.7, Units::degToRad(-112.5)})->startSync();
             autoBuilder.rotateTo(Units::degToRad(-90))->startSync();
             wristStep->setPosition(-1);
-            autoBuilder.driveToHolonomic({-56.1, 6.8, Units::degToRad(-90)})->startSync();
+            autoBuilder.driveToHolonomic({-56.1, 0, Units::degToRad(-90)})->startSync();
             // park/
-            autoBuilder.driveToHolonomic({-22.7, 0.9, Units::degToRad(270)})->startSync();
+            autoBuilder.driveToHolonomic({-22.7, 0, Units::degToRad(270)})->startSync();
 
             // =====================================
             //     End of New Autonomous
