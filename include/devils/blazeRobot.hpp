@@ -102,9 +102,9 @@ namespace devils
             toastDisplay->start();
 
             constexpr auto joystickOptions = ControllerAxis::Options{
-                .deadzone = 0.05f,      // <-- Minimum input to register
-                .startingValue = 0.05f, // <-- Jumps to 15% to overcome motor friction
-                .exponent = 3.0f        // <-- Cubes the input for finer control at low speeds
+                .deadzone = 0.05f,       // <-- Minimum input to register
+                .startingValue = 0.075f, // <-- Jumps to 15% to overcome motor friction
+                .exponent = 1.0f         // <-- Cubes the input for finer control at low speeds
             };
             // Drive controls
             mainController.leftX.setOptions(joystickOptions);
@@ -116,7 +116,7 @@ namespace devils
             mainController.l2.setMode(ControllerButton::JUST_PRESSED);
 
             mainController.left.setMode(ControllerButton::JUST_PRESSED);
-            mainController.down.setMode(ControllerButton::JUST_PRESSED);
+            // mainController.down.setMode(ControllerButton::JUST_PRESSED);
             // mainController.up.setMode(ControllerButton::JUST_PRESSED);
 
             mainController.r1.setMode(ControllerButton::JUST_PRESSED);
@@ -166,6 +166,7 @@ namespace devils
                 bool minHeightButton = mainController.b;
 
                 bool toggleButton = mainController.x;
+                bool plantButton = mainController.down;
 
                 // grabber inputs
                 bool grabberOutButton = mainController.up;
@@ -200,14 +201,14 @@ namespace devils
                 // Plant if we aren't moving
                 if (leftY == 0 && leftX == 0 && rightX == 0)
                 {
-                    swerve.plant();
+                    // swerve.plant();
                     // swerve.move(0, 0, 0);
-                    // swerve.home();
+                    swerve.home();
                 }
                 else
                 {
                     // swerve.move(leftY, leftX, rightX); // aiden controls
-                    swerve.move(leftY, rightX, leftX); // normal controls
+                    swerve.move(leftY, rightX / 2, leftX); // normal controls
 
                     // swerve.moveFieldCentric(leftY, rightX, leftX, heading);
                 }
@@ -293,6 +294,11 @@ namespace devils
                 {
                     // scorer.setState(ScoreSystem::State::SCORING);
                     scorer->setIsScore(!scorer->getIsScore());
+                }
+
+                if (plantButton)
+                {
+                    swerve.plant();
                 }
 
                 wrist.update();

@@ -94,9 +94,9 @@ namespace devils
             toastDisplay->start();
 
             constexpr auto joystickOptions = ControllerAxis::Options{
-                .deadzone = 0.05f,      // <-- Minimum input to register
-                .startingValue = 0.05f, // <-- Jumps to 15% to overcome motor friction
-                .exponent = 3.0f        // <-- Cubes the input for finer control at low speeds
+                .deadzone = 0.05f,     // <-- Minimum input to register
+                .startingValue = 0.1f, // <-- Jumps to 15% to overcome motor friction
+                .exponent = 1.0f       // <-- Cubes the input for finer control at low speeds
             };
             // Drive controls
             mainController.leftX.setOptions(joystickOptions);
@@ -171,7 +171,7 @@ namespace devils
                 {
                     swerve.plant();
                     // swerve.move(0, 0, 0);
-                    //swerve.home();
+                    // swerve.home();
                 }
                 else
                 {
