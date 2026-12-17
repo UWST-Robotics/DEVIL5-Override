@@ -2,14 +2,14 @@
 
 /**
  * Runs initialization code. This occurs as soon as the program is started.
- * 
+ *
  * All other competition modes are blocked by initialize; it is recommended
  * to keep execution time for this mode under a few seconds.
  */
 void initialize()
 {
     Logger::info("==== Initialize ====");
-    //robot = std::make_shared<BlazeRobot>(); // <-- Change this to the target robot
+    // robot = std::make_shared<BlazeRobot>(); // <-- Change this to the target robot
 
     // Makes a new card reader and reads the robot name from the card.
     // This is used to set the robot name in the generated header file.
@@ -36,7 +36,7 @@ void initialize()
  * Runs while the robot is in the disabled state of Field Management System or
  * the VEX Competition Switch, following either autonomous or opcontrol. When
  * the robot is enabled, this task will exit.
- */ 
+ */
 void disabled()
 {
     Logger::info("==== Disabled ====");

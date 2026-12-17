@@ -6,26 +6,27 @@
 #include "./grabberSystem.hpp"
 #include <algorithm>
 
-namespace devils{
+namespace devils
+{
     class ScoreTask : public AsyncTask
     {
-        private:
-            WristSystem& wrist;
-            LiftSystem& lift;
-            GrabberSystem& grabber;
+    private:
+        WristSystem &wrist;
+        LiftSystem &lift;
+        GrabberSystem &grabber;
 
-            float neutralDelay = 0.25f;
-            float upDelay = 0.35f;
-            float lowerLiftDelay = 0.25f;
-            float smallLiftDelay = 0.175f;
-            Timer timer = Timer(0);
-            bool isScore = false;
-            int step = 0;
+        float neutralDelay = 0.25f;
+        float upDelay = 0.35f;
+        float lowerLiftDelay = 0.25f;
+        float smallLiftDelay = 0.175f;
+        Timer timer = Timer(0);
+        bool isScore = false;
+        int step = 0;
 
-        public:
-            ScoreTask(
-                WristSystem& wrist, LiftSystem& lift, GrabberSystem& grabber)
-                :wrist(wrist), lift(lift), grabber(grabber)
+    public:
+        ScoreTask(
+            WristSystem &wrist, LiftSystem &lift, GrabberSystem &grabber)
+            : wrist(wrist), lift(lift), grabber(grabber)
         {
         }
 

@@ -18,6 +18,11 @@
 #include "devilLib/odom/swerveOdom2.hpp"
 #include "devilLib/vexbridge/VBOdom.hpp"
 
+constexpr char LED_PORT = 'G';
+constexpr int LED_COUNT = 16;
+
+constexpr uint32_t BLUE = 0x0000FF;
+
 namespace devils
 {
     struct BlazeRobot : Robot
@@ -71,6 +76,9 @@ namespace devils
         RotationSensor horizontalSensor = RotationSensor("HorizontalOdom", -19);
         InertialSensor imu = InertialSensor("IMU", 14);
 
+        std::shared_ptr<LedManager> led = std::make_shared<LedManager>('G', 15, 0x0000FF);
+        std::shared_ptr<LedManager> led2 = std::make_shared<LedManager>('F', 15, 0x0000FF);
+
         std::shared_ptr<SwerveOdometry2> odometry = std::make_shared<SwerveOdometry2>(
             swerve,
             swerveConstants);
@@ -101,6 +109,9 @@ namespace devils
             // devilBotsDisplay->start();
             toastDisplay->start();
 
+            led->start();
+            led2->start();
+
             constexpr auto joystickOptions = ControllerAxis::Options{
                 .deadzone = 0.05f,       // <-- Minimum input to register
                 .startingValue = 0.075f, // <-- Jumps to 15% to overcome motor friction
@@ -130,6 +141,8 @@ namespace devils
             // mainController.left.setMode(ControllerButton::JUST_PRESSED);
 
             // wristMotorGroup.setBrakeMode(MOTOR_BRAKE_HOLD);
+            led->thomas_shelby();
+            led2->thomas_shelby();
 
             lift.calibrateLift();
             scorer->start();
@@ -145,6 +158,7 @@ namespace devils
 
         void opcontrol() override
         {
+
             // Stop autonomous
             AutoStep::stopAll();
             // True to not run the outtake or intake
@@ -179,7 +193,7 @@ namespace devils
                 bool scoreButton = mainController.a;
 
                 bool intakeInButton = mainController.y;
-                bool intakeOutButton = mainController.right;
+                bool intakeButton = mainController.right;
 
                 // Testing flag to make things nicer while working on other things
                 if (!testQuietly)
@@ -187,6 +201,11 @@ namespace devils
                     if (intakeInButton)
                     {
                         intake.matchLoad(1.0f);
+                        wrist.setTarget(-1);
+                    }
+                    else if (intakeButton)
+                    {
+                        intake.runIntake(1);
                         wrist.setTarget(-1);
                     }
                     else

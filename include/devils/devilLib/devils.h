@@ -24,6 +24,7 @@
 #include "hardware/adiAnalogInput.hpp"
 #include "hardware/adiPneumaticGroup.hpp"
 #include "controller/chainLoop.hpp"
+#include "hardware/ledManager.hpp"
 
 // Odom
 #include "odom/odomSource.hpp"
