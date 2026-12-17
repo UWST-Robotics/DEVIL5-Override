@@ -14,6 +14,12 @@ namespace devils
         char LED_PORT;
         int LED_COUNT;
         uint32_t COLOR;
+        int led_delay = 100;
+        int last_millis = 0;
+        bool color_flag = false;
+        bool animStarted = false;
+        int step = 0;
+        int currentLedIndex = 0;
         // Timer timer = Timer(0);
 
     public:
@@ -23,34 +29,62 @@ namespace devils
         {
         }
 
+        bool getAnimStarted()
+        {
+            return animStarted;
+        }
+
+        void startAnim()
+        {
+            if (animStarted == false)
+                animStarted = true;
+        }
+
+        void onUpdate()
+        {
+            thomas_shelby();
+        }
+
         void thomas_shelby()
         {
             pros::ADILed strip(LED_PORT, LED_COUNT);
-            bool flag = false;
             uint32_t color;
             // timer.setDuration(0.5f);
+            int i = 0;
 
-            while (true)
+            if (!animStarted)
+                return;
+
+            if (color_flag)
             {
-                if (flag)
-                {
-                    color = COLOR;
-                }
-                else
-                {
-                    color = 0xFFFFFF;
-                }
-                for (int i = 0; i < LED_COUNT; i++)
+                color = COLOR;
+            }
+            else
+            {
+                color = 0xFFFFFF;
+            }
+
+            while (i < LED_COUNT)
+            {
+                if ((pros::millis() - last_millis) >= led_delay)
                 {
                     strip.set_pixel(color, i);
-                    pros::delay(500);
-                    // timer.start();
-                    //  while (!timer.getIsFinished())
-                    //  {
-                    //  }
+                    last_millis = pros::millis();
+                    i++;
                 }
-                flag = !flag;
             }
+            color_flag = !color_flag;
+        }
+
+        void sigma()
+        {
+            pros::ADILed strip(LED_PORT, LED_COUNT);
+            uint32_t color = COLOR;
+            strip.set_all(COLOR);
+            // for (int i = 0; i < LED_COUNT; i++)
+            // {
+            //     strip.set_pixel(color, i);
+            // }
         }
     };
 

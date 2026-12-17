@@ -18,10 +18,7 @@
 #include "devilLib/odom/swerveOdom2.hpp"
 #include "devilLib/vexbridge/VBOdom.hpp"
 
-constexpr char LED_PORT = 'G';
-constexpr int LED_COUNT = 16;
-
-constexpr uint32_t BLUE = 0x0000FF;
+pros::ADILed strip('G', 15);
 
 namespace devils
 {
@@ -77,7 +74,7 @@ namespace devils
         InertialSensor imu = InertialSensor("IMU", 14);
 
         std::shared_ptr<LedManager> led = std::make_shared<LedManager>('G', 15, 0x0000FF);
-        std::shared_ptr<LedManager> led2 = std::make_shared<LedManager>('F', 15, 0x0000FF);
+        std::shared_ptr<LedManager> led2 = std::make_shared<LedManager>('E', 13, 0x0000FF);
 
         std::shared_ptr<SwerveOdometry2> odometry = std::make_shared<SwerveOdometry2>(
             swerve,
@@ -141,8 +138,10 @@ namespace devils
             // mainController.left.setMode(ControllerButton::JUST_PRESSED);
 
             // wristMotorGroup.setBrakeMode(MOTOR_BRAKE_HOLD);
-            led->thomas_shelby();
-            led2->thomas_shelby();
+            // led->thomas_shelby();
+            // led2->thomas_shelby();
+            // led->sigma();
+            // led2->sigma();
 
             lift.calibrateLift();
             scorer->start();
@@ -158,6 +157,11 @@ namespace devils
 
         void opcontrol() override
         {
+            // pros::ADILed strip1('G', 15);
+            // pros::ADILed strip2('E', 13);
+
+            led->startAnim();
+            led2->startAnim();
 
             // Stop autonomous
             AutoStep::stopAll();
@@ -335,6 +339,9 @@ namespace devils
                 currentLiftPosition.set(lift.getAveragePosition());
                 targetLiftPosition.set(lift.getTargetPosition());
                 liftError.set(lift.getError());
+
+                // strip1.set_all(0x0000FF);
+                // strip2.set_all(0x0000FF);
 
                 // Delay to prevent the CPU from being overloaded
                 pros::delay(10);
